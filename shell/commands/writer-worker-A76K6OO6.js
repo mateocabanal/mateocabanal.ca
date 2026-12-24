@@ -32696,6 +32696,8 @@ export function uiComponent(key: string, component: Demo) {
 
 type Children = { children: JSX.Children };
 type Action = { children: string };
+type Styled = { class?: string };
+const classes = (base: string, extra?: string) => extra ? base + ' ' + extra : base;
 
 function label(children: string) {
   return <><span aria-hidden="true">[ </span>{children}<span aria-hidden="true"> ]</span></>;
@@ -32717,16 +32719,16 @@ export function CommandButton(props: Action & { command: string; href?: string; 
     : <button class="ui-action" type="button" data-shell-command={command} {...attrs}>{label(children)}</button>;
 }
 
-export function Panel(props: Children & { title: string; ref?: Ref<HTMLFieldSetElement> }) {
-  return <fieldset class="ui-panel" {...bind(props, "Panel")}><legend>{props.title}</legend>{props.children}</fieldset>;
+export function Panel(props: Children & Styled & { title: string; ref?: Ref<HTMLFieldSetElement> }) {
+  return <fieldset class={classes("ui-panel", props.class)} {...bind(props, "Panel")}><legend>{props.title}</legend>{props.children}</fieldset>;
 }
 
-export function ButtonGroup(props: Children & { ref?: Ref<HTMLDivElement> }) {
-  return <div class="ui-group" {...bind(props, "ButtonGroup")}>{props.children}</div>;
+export function ButtonGroup(props: Children & Styled & { ref?: Ref<HTMLDivElement> }) {
+  return <div class={classes("ui-group", props.class)} {...bind(props, "ButtonGroup")}>{props.children}</div>;
 }
 
-export function Output(props: Children & { ref?: Ref<HTMLOutputElement> }) {
-  return <output class="ui-output" {...bind(props, "Output")}>{props.children}</output>;
+export function Output(props: Styled & { children?: JSX.Children; ref?: Ref<HTMLOutputElement> }) {
+  return <output class={classes("ui-output", props.class)} {...bind(props, "Output")}>{props.children ?? ""}</output>;
 }
 `,"/ui/fields.tsx":`import { jsx } from "@lumeland/ssx/jsx-runtime";
 import { bind, type Field } from "./bindings.ts";

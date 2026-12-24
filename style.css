@@ -445,3 +445,8 @@ h1, h2, h3 { font-size: inherit; margin: 0; }
 .ui-action:focus-visible { outline: 2px solid var(--bright); outline-offset: 3px; }
 .ui-action:disabled { opacity: .5; cursor: default; }
 
+/* layer: default */
+.grid{display:grid;}
+.flex{display:flex;}
+.flex-wrap{flex-wrap:wrap;}
+.border{border-width:1px;}
