@@ -1,0 +1,1 @@
+var e={execute(e,t){t.print(e.join(" "))}};export{e as default};
